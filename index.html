@@ -49,48 +49,16 @@ redirect_from:
     {% include research.html %}
 </section>
 
-<div class="updates">
-    <section id="news">
-        <div class="section-heading">
-            <h2>News</h2>
-            <a class="more" href="{{ '/news/' | relative_url }}">All news →</a>
+<section id="service" aria-labelledby="service-heading">
+    <h2 id="service-heading">Academic Service</h2>
+    <dl>
+        <div>
+            <dt class="label">Reviewer</dt>
+            <dd>TOSEM, TSE, MSR, ICLR</dd>
         </div>
-        {% assign latest = site.data.news | slice: 0, 3 %}
-        {% include news.html items=latest format="%b %Y" %}
-    </section>
-
-    <section id="writing">
-        <h2>Writing</h2>
-        <div class="illustration-placeholder" aria-hidden="true"></div>
-        {% for post in site.posts %}
-            {% if forloop.index == 4 %}<details><summary class="more">Earlier writing</summary>{% endif %}
-            <a class="recent" href="{{ post.url | relative_url }}" lang="{{ post.lang | default: 'en' }}">
-                <span class="label" lang="en">{% include note-label.html note=post %}</span>
-                {{ post.title | escape }}
-            </a>
-            {% if forloop.last and forloop.index > 3 %}</details>{% endif %}
-        {% else %}
-            <p>Research notes, work in progress, and life outside the lab.</p>
-        {% endfor %}
-    </section>
-
-    <div class="background">
-        <section id="experience">
-            <h2>Education</h2>
-            <h3>Ph.D. in Computer Science</h3>
-            <p><a href="https://sds.cuhk.edu.cn/en">School of Data Science</a>,
-                <a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a></p>
-            <p class="dates">2023 – Present</p>
-            <h3>Bachelor of Engineering</h3>
-            <p><a href="https://www2.scut.edu.cn/physics_en/">School of Physics and Optoelectronics</a>,
-                <a href="https://www.scut.edu.cn/en/">South China University of Technology</a></p>
-            <p class="dates">2019 – 2023</p>
-        </section>
-
-        <section id="service">
-            <h2>Academic Service</h2>
-            <p>Reviewer <span>·</span> TOSEM, TSE, MSR</p>
-            <p>Artifact reviewer <span>·</span> ISSRE</p>
-        </section>
-    </div>
-</div>
+        <div>
+            <dt class="label">Artifact reviewer</dt>
+            <dd>ISSRE</dd>
+        </div>
+    </dl>
+</section>

@@ -20,16 +20,16 @@ paper_url: https://arxiv.org/abs/2512.01396
 在第二条 `---` 后面空一行，直接写 Markdown 正文。建议用 `##` 标记小节。页面会自动显示标题。文章地址为 `/blog/YYYY/MM/DD/short-title/`，发布后保留文件名和日期即可保持链接稳定。
 
 - `section: research` 是研究随笔。写生活文章用 `section: life`。
-- 研究随笔可以加上 `theme`，让它同时出现在首页 Research 的对应主题下。可选值为 `verification`、`alignment`、`reliability`、`sustainability`。省略这个字段时，文章仍会在首页 Writing 中展示。
+- 给研究随笔加上 `theme`，它会出现在首页 Research 的对应主题下。可选值为 `verification`、`alignment`、`reliability`、`sustainability`。省略这个字段时，文章可以通过原链接或 RSS 阅读，首页不展示。
 - Life 页面按时间列出 `section: life` 的文章。音乐介绍和首页共用 `_includes/music.html`。
 - `in_progress: true` 表示研究仍在进行，文章会公开显示。研究结束时删除这一行即可，原链接不变。
 - 尚未准备发布时，可用 `published: false` 让 Jekyll 跳过这篇文章。公开仓库里的源文件仍然可见，私密内容请留在本地。
 - 英文文章可省略 `lang`。简介、论文链接都可以省略。设置 `toc: true` 后，浏览器会根据二至四级标题生成可折叠的目录。
-- 日期默认取自文件名。首页 Writing 展示最新三篇文章，早期文章可展开查看。原来的 `/blog/` 链接会转到这里。
+- 日期默认取自文件名。原来的 `/blog/` 链接会转到首页 Research。
 
 ## 更新动态
 
-将新动态加在 `_data/news.yml` 顶部，按月份由新到旧排列。用 `month` 填写月份，如 `"2026-10"`，用 `text` 写正文。用 `[BackportBench][backportbench]` 这样的 Markdown 引用，可以自动链接到 `_data/publications.yml` 中同一 `id` 的论文。首页显示前三条，News 按年份展示全部动态。
+将新动态加在 `_data/news.yml` 顶部，按月份由新到旧排列。用 `month` 填写月份，如 `"2026-10"`，用 `text` 写正文。用 `[BackportBench][backportbench]` 这样的 Markdown 引用，可以自动链接到 `_data/publications.yml` 中同一 `id` 的论文。News 按年份展示全部动态。
 
 ## 添加论文
 

@@ -1,6 +1,6 @@
 - id: specguardbench
   theme: verification
-  venue: "arXiv 2026"
+  venue: "ICLR 2027"
   title: "SpecGuardBench: Can Coding Agents Construct Reliable Validation Harnesses from Natural Language Specifications?"
   authors: "Zhiqing Zhong, Mingyu Chen, Aoyang Fang, Yuzhong Zhang, Haoye Tian, Lionel Briand, Boxi Yu, Pinjia He"
   url: "https://arxiv.org/abs/2610.16870"

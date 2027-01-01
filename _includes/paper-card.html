@@ -1,0 +1,31 @@
+{% assign paper = include.paper %}
+{% capture authors %}{% include authors.html paper=paper %}{% endcapture %}
+{% assign name_count = paper.authors | split: ', ' | size %}
+<article class="paper-card">
+    <div class="paper-citation">
+        <div class="paper-resources">
+            <span class="label">{{ paper.venue | escape }}</span>
+            {% include paper-links.html paper=paper %}
+        </div>
+        <h4 id="paper-{{ paper.id | escape }}"><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h4>
+        {% if paper.deck %}<p class="paper-deck">{{ paper.deck | escape }}</p>{% endif %}
+    </div>
+    <details class="paper-details">
+        <summary aria-describedby="paper-{{ paper.id | escape }}">
+            {% if name_count > 2 %}
+                <span class="paper-byline{% if name_count == 3 %} paper-small-team{% endif %}">
+                    <span class="paper-short">{% include authors.html paper=paper short=true %}</span>
+                    <span class="paper-preview">{{ authors }}</span>
+                </span>
+            {% else %}
+                <span class="paper-byline">{{ authors }}</span>
+            {% endif %}
+            <span class="label">Authors</span>
+            <span class="paper-toggle">Details <span aria-hidden="true"></span></span>
+        </summary>
+        <p>{{ authors }}</p>
+        {% if paper.summary %}
+            <p class="paper-summary"><span class="label">TL;DR</span>{{ paper.summary | escape }}</p>
+        {% endif %}
+    </details>
+</article>

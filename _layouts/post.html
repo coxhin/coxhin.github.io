@@ -1,138 +1,50 @@
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-  <meta charset="UTF-8">
-  <title>{{ page.title }}</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #f4f4f4;
-      margin: 0;
-      padding: 0;
-      color: #333;
-    }
-
-    .post-wrapper {
-      max-width: 920px;
-      margin: 4rem auto;
-      background: #fff;
-      padding: 3rem 2rem;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
-
-    .post-title {
-      text-align: center;
-      font-size: 2.4rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .post-date {
-      text-align: center;
-      color: #888;
-      margin-bottom: 2rem;
-      font-size: 0.95rem;
-    }
-
-    .post-toc {
-      background: #f9f9f9;
-      border-left: 4px solid #007acc;
-      padding: 1rem 1.5rem;
-      margin-bottom: 2rem;
-      border-radius: 6px;
-    }
-
-    .post-toc h3 {
-      margin-top: 0;
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .post-toc ul {
-      list-style: none;
-      padding-left: 0;
-      font-size: 0.95rem;
-    }
-
-    .post-toc ul li {
-      margin: 0.4rem 0;
-    }
-
-    .post-toc a {
-      text-decoration: none;
-      color: #007acc;
-    }
-
-    .post-content {
-      line-height: 1.8;
-      font-size: 1.05rem;
-    }
-
-    .post-content img {
-      max-width: 100%;
-      display: block;
-      margin: 1.5rem auto;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 3rem;
-      color: #007acc;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
-    pre.highlight {
-      background: #f6f8fa;
-      border-radius: 6px;
-      padding: 1rem;
-      overflow-x: auto;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      border: 1px solid #e1e4e8;
-    }
-    
-    pre.highlight code {
-      background: none;
-      color: #24292e;
-      font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
-    }
-    
-    .highlight .c { color: #6a737d; font-style: italic }        /* Comment */
-    .highlight .k { color: #d73a49 }                            /* Keyword */
-    .highlight .s { color: #032f62 }                            /* String */
-    .highlight .n { color: #005cc5 }                            /* Name */
-    .highlight .o { color: #d73a49 }                            /* Operator */
-    .highlight .mi { color: #005cc5 }                           /* Number */
-    
-  </style>
-</head>
-<body>
-  <div class="post-wrapper">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-date">{{ page.date | date: "%Y年%-m月%-d日" }}</div>
-
-    {% if page.toc != false %}
-    <div class="post-toc">
-      <h3>目录</h3>
-      {{ content | toc_only }}
-    </div>
+---
+layout: journal
+---
+{% if page.section == 'life' %}
+    {% assign back_url = '/life/' | relative_url %}
+    {% assign back_label = 'Life' %}
+{% else %}
+    {% assign back_url = '/' | relative_url | append: '#writing' %}
+    {% assign back_label = 'Writing' %}
+{% endif %}
+<article class="post">
+    <header>
+        <a class="more" href="{{ back_url }}" lang="en">← {{ back_label }}</a>
+        <div class="byline" lang="en">
+            <span class="label">{% include note-label.html note=page %}</span>
+            <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+            {% if page.byline %}<span>{{ page.byline | escape }}</span>{% endif %}
+        </div>
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+        {% if page.paper_url %}<a class="more" href="{{ page.paper_url | escape }}" lang="en">Read the paper ↗</a>{% endif %}
+    </header>
+    {% if page.toc %}
+    <details id="post-toc" hidden>
+        <summary>{% if page.lang == 'zh' %}目录{% else %}Contents{% endif %}</summary>
+        <ul></ul>
+    </details>
     {% endif %}
-
-    <div class="post-content">
-      {{ content }}
+    <div class="prose">
+        {{ content }}
     </div>
-
-    <a class="back-link" href="{{ "/blog/" | relative_url }}">← 返回博客列表</a>
-  </div>
-</body>
-</html>
+    {% if page.toc %}
+    <script>
+        const toc = document.getElementById('post-toc');
+        const list = toc.querySelector('ul');
+        for (const heading of document.querySelectorAll('.prose :is(h2, h3, h4)[id]:not(.no_toc)')) {
+            const item = document.createElement('li');
+            item.className = 'toc-' + heading.localName;
+            const link = document.createElement('a');
+            link.href = '#' + encodeURIComponent(heading.id);
+            link.textContent = heading.textContent;
+            item.append(link);
+            list.append(item);
+        }
+        toc.hidden = !list.childElementCount;
+    </script>
+    {% endif %}
+    {% if page.tags.size > 0 %}<p class="tags">{{ page.tags | join: ' · ' | escape }}</p>{% endif %}
+    <a class="more" href="{{ back_url }}" lang="en">← {{ back_label }}</a>
+</article>

@@ -1,0 +1,23 @@
+- id: verification
+  name: "Specification & Verification"
+  question: "Does the code do what we asked?"
+
+- id: alignment
+  name: "Human–Agent Alignment"
+  question: "Are we on the same page?"
+  wip:
+    title: "Why are coding agents’ replies so hard to read?"
+    caption: "Readability of agent responses"
+
+- id: reliability
+  name: "System Reliability"
+  question: "Why did the system fail?"
+
+- id: sustainability
+  name: "Software Sustainability"
+  question: "How does software age?"
+
+- id: earlier
+  name: "Earlier work"
+  question: "Testing image captioning systems"
+  archive_only: true

@@ -1,0 +1,3 @@
+<a href="{{ include.paper.url | escape }}" aria-label="Paper — {{ include.paper.title | escape }}">Paper</a>
+{% if include.paper.code %}<a href="{{ include.paper.code | escape }}" aria-label="Code — {{ include.paper.title | escape }}">Code</a>{% endif %}
+{% if include.paper.data %}<a href="{{ include.paper.data | escape }}" aria-label="Data and code — {{ include.paper.title | escape }}">Data &amp; code</a>{% endif %}

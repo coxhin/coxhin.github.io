@@ -1,0 +1,72 @@
+- id: specguardbench
+  theme: verification
+  venue: "arXiv 2026"
+  title: "SpecGuardBench: Can Coding Agents Construct Reliable Validation Harnesses from Natural Language Specifications?"
+  authors: "Zhiqing Zhong, Mingyu Chen, Aoyang Fang, Yuzhong Zhang, Haoye Tian, Lionel Briand, Boxi Yu, Pinjia He"
+  url: "https://arxiv.org/abs/2610.16870"
+  summary: "SpecGuardBench tests whether coding agents can turn written requirements into checks that catch mistakes in code."
+  deck: "291 tasks from 13 repositories"
+
+- id: dont-guess
+  theme: alignment
+  venue: "arXiv 2026"
+  title: "Don't Guess, Just Ask: Evaluating Interactive Requirement Clarification for Repository-Level Software Development"
+  authors: "Mingyu Chen, Zhiqing Zhong, Manyi Wang, Linxi Liang, Rouyu Chen, Pinjia He"
+  url: "https://arxiv.org/abs/2610.13022"
+  summary: "We tested whether coding agents can ask the right questions when a user’s request leaves out key details."
+
+- id: openrca
+  theme: reliability
+  venue: "ICLR 2025"
+  title: "OpenRCA: Can large language models locate the root cause of software failures?"
+  authors: "Junjielong Xu, Qinan Zhang, Zhiqing Zhong, Shilin He, Chaoyun Zhang, Qingwei Lin, Dan Pei, Pinjia He, Dongmei Zhang, Qi Zhang"
+  url: "https://openreview.net/forum?id=M4qNIzQYpd"
+  summary: "OpenRCA asks language models to trace software failures back to their cause using operational data such as logs and metrics."
+
+- id: log-anomaly-detection
+  theme: reliability
+  venue: "ICSE 2024"
+  title: "Deep Learning or Classical Machine Learning? An Empirical Study on Log-Based Anomaly Detection"
+  authors: "Boxi Yu, Jiayi Yao, Qiuai Fu, Zhiqing Zhong, Haotian Xie, Yaoliang Wu, Yuchi Ma, Pinjia He"
+  url: "https://dl.acm.org/doi/abs/10.1145/3597503.3623308"
+  summary: "We compared deep learning and classical machine learning methods for spotting unusual patterns in system logs."
+
+- id: backportbench
+  theme: sustainability
+  venue: "FSE 2026"
+  title: "BackportBench: A Multilingual Benchmark for Automated Backporting of Patches"
+  authors: "Zhiqing Zhong, Jiaming Huang, Pinjia He"
+  url: "https://arxiv.org/abs/2512.01396"
+  code: "https://github.com/BackportBench/BackportBench"
+  summary: "Can a patch written for a new release work on an older one? BackportBench tests this on 202 cases across PyPI, Maven, and npm."
+
+- id: package-deprecation
+  theme: sustainability
+  venue: "ICSE 2025"
+  title: "An Empirical Study on Package-Level Deprecation in Python Ecosystem"
+  authors: "Zhiqing Zhong, Shilin He, Haoxuan Wang, BoXi Yu, Haowen Yang, Pinjia He"
+  url: "https://arxiv.org/abs/2408.10327"
+  data: "https://doi.org/10.5281/zenodo.13335360"
+  summary: "How do people learn that a Python package has been retired? We studied how maintainers announce deprecations and how users respond."
+
+- id: performance-bugs
+  theme: sustainability
+  venue: "FSE 2025"
+  title: "Towards Understanding Performance Bugs in Popular Data Science Libraries"
+  authors: "Haowen Yang, Zhengda Li, Zhiqing Zhong, Xiaoying Tang, Pinjia He"
+  url: "https://dl.acm.org/doi/abs/10.1145/3729374"
+  summary: "We studied what makes data science libraries run slowly or use too much memory and how developers fix these bugs."
+
+- id: rome
+  theme: earlier
+  venue: "ISSTA 2023"
+  title: "ROME: Testing Image Captioning Systems via Recursive Object Melting"
+  authors: "Boxi Yu, Zhiqing Zhong, Jiaqi Li, Yixing Yang, Shilin He, Pinjia He"
+  url: "https://dl.acm.org/doi/abs/10.1145/3597926.3598094"
+
+- id: image-captioning
+  theme: earlier
+  venue: "ISSTA 2022"
+  title: "Automated Testing of Image Captioning Systems"
+  authors: "Boxi Yu, Zhiqing Zhong, Xinran Qin, Jiayi Yao, Yuancheng Wang, Pinjia He"
+  url: "https://dl.acm.org/doi/abs/10.1145/3533767.3534389"

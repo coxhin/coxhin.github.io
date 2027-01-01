@@ -1,0 +1,16 @@
+---
+layout: journal
+title: News
+permalink: /news/
+description: Research updates, new papers, and academic service by Zhiqing Zhong.
+---
+<div id="news" class="news-archive">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% assign years = site.data.news | group_by_exp: "item", "item.month | slice: 0, 4" %}
+    {% for year in years %}
+    <section>
+        <h2>{{ year.name }}</h2>
+        {% include news.html items=year.items format="%b" %}
+    </section>
+    {% endfor %}
+</div>

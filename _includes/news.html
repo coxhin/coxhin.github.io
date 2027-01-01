@@ -1,0 +1,14 @@
+{% comment %}Resolve Markdown paper references against the publication list.{% endcomment %}
+{% capture references %}
+{% for paper in site.data.publications %}
+[{{ paper.id }}]: {{ paper.url }}
+{% endfor %}
+{% endcapture %}
+<ul>
+    {% for item in include.items %}
+    <li>
+        <time datetime="{{ item.month }}">{{ item.month | append: '-01' | date: include.format }}</time>
+        {{ item.text | append: references | markdownify }}
+    </li>
+    {% endfor %}
+</ul>

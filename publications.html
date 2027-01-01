@@ -1,0 +1,49 @@
+---
+layout: journal
+title: Publications
+description: Zhiqing Zhong’s research papers by topic, with links to full papers, code, and data.
+permalink: /publications/
+---
+{% assign papers = site.data.publications %}
+{% assign years = "" | split: "" %}
+{% for paper in papers %}
+    {% assign year = paper.venue | slice: -4, 4 %}
+    {% assign years = years | push: year %}
+{% endfor %}
+{% assign years = years | sort %}
+<header class="archive-header">
+    <h1>{{ page.title }}</h1>
+    <div class="archive-summary">
+        <p class="label">
+            {{ papers.size }} paper{% unless papers.size == 1 %}s{% endunless %}
+            {% if years.size > 0 %}
+                <span aria-hidden="true">/</span>
+                {{ years.first }}{% if years.first != years.last %}–{{ years.last }}{% endif %}
+            {% endif %}
+        </p>
+        <a class="more" href="{{ site.author.googlescholar | escape }}">Google Scholar <span aria-hidden="true">↗</span></a>
+    </div>
+</header>
+
+{% for topic in site.data.topics %}
+{% assign topic_papers = papers | where: "theme", topic.id %}
+{% if topic_papers.size == 0 %}{% continue %}{% endif %}
+<section class="archive-topic" aria-labelledby="{{ topic.id | escape }}">
+    <header>
+        <h2 id="{{ topic.id | escape }}">{{ topic.name | escape }}</h2>
+        <p>{{ topic.question | escape }}</p>
+    </header>
+    <div>
+        {% for paper in topic_papers %}
+        <article class="archive-paper" id="{{ paper.id | escape }}" aria-labelledby="{{ paper.id | escape }}-title">
+            <span class="label">{{ paper.venue | escape }}</span>
+            <div class="archive-citation">
+                <h3 id="{{ paper.id | escape }}-title"><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h3>
+                <p>{% include authors.html paper=paper %}</p>
+            </div>
+            <div class="archive-links">{% include paper-links.html paper=paper %}</div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}

@@ -7,9 +7,9 @@
 
 # Site Settings
 title                    : "Zhiqing Zhong"
-# TODO: add description
-description              : "<i>\"Wit, depth, and aesthetics—always on the move.\"</i>"
-repository               : "coxhin.github.io"
+description              : "Zhiqing Zhong’s research in software engineering and large language models."
+url                      : "https://coxhin.github.io"
+repository               : "coxhin/coxhin.github.io"
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -44,7 +44,7 @@ author:
   instagram        :
   impactstory      : # e.g., "https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
-  linkedin         : # e.g., "linkedin username"
+  linkedin         : "智庆-钟-3279a2289"
   dblp             : # e.g., "https://dblp.org/pid/xx/xxxx.html"
   orcid            : # "https://orcid.org/0009-0001-1516-103X"
   pinterest        :
@@ -52,7 +52,7 @@ author:
   stackoverflow    : # http://stackoverflow.com/users/123456/username
   steam            :
   tumblr           :
-  twitter          : 
+  twitter          : "zhiqing_coxhin"
   vine             :
   weibo            :
   xing             :
@@ -67,6 +67,7 @@ include:
   - files
 exclude:
   - docs
+  - run_server.sh
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -136,7 +137,7 @@ sass:
 
 
 # Outputting
-permalink: /:categories/:title/
+permalink: /blog/:year/:month/:day/:title/
 timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
@@ -147,18 +148,14 @@ plugins:
   - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
-  - jekyll-toc
-toc:
-  min_level: 2
-  max_level: 4
-  no_toc_section_class: no_toc
-  
+
 # mimic GitHub Pages with --safe
 whitelist:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed
+  - jekyll-redirect-from
   - jemoji
 
 

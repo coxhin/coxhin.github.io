@@ -1,0 +1,10 @@
+{%- assign byline = include.paper.authors | split: ', ' -%}
+{%- for author in byline -%}
+    {%- unless forloop.first %}, {% endunless -%}
+    {%- if author == site.author.name -%}
+        <strong>{{ author | escape }}</strong>
+    {%- else -%}
+        {{ author | escape }}
+    {%- endif -%}
+    {%- if include.short %} et al.{% break %}{% endif -%}
+{%- endfor -%}

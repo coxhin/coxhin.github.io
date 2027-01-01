@@ -1,0 +1,36 @@
+{% for topic in site.data.topics %}
+    {% if topic.archive_only %}{% continue %}{% endif %}
+    {% assign papers = site.data.publications | where: 'theme', topic.id %}
+    {% assign notes = site.posts | where: 'theme', topic.id | where_exp: 'note', "note.section != 'life'" %}
+    {% if papers.size == 0 and notes.size == 0 and topic.wip == nil %}{% continue %}{% endif %}
+    <section id="{{ topic.id | escape }}" class="research-topic topic-{{ topic.id | escape }}" aria-labelledby="{{ topic.id | escape }}-label" tabindex="-1">
+        <header class="topic-intro">
+            <p class="label" id="{{ topic.id | escape }}-label">{{ topic.name | escape }}</p>
+            <div class="topic-art" aria-hidden="true"></div>
+            <h3>{{ topic.question | escape }}</h3>
+        </header>
+        <div class="paper-grid">
+            {% for paper in papers %}
+                {% include paper-card.html paper=paper %}
+            {% endfor %}
+            {% for note in notes %}
+                <article class="paper-card research-note">
+                    <div class="paper-citation">
+                        <p class="label">Research note{% if note.in_progress %} · In progress{% endif %}</p>
+                        <h4 lang="{{ note.lang | default: 'en' | escape }}"><a href="{{ note.url | relative_url }}">{{ note.title | escape }} <span aria-hidden="true">→</span></a></h4>
+                    </div>
+                    {% if note.description %}<p class="paper-caption" lang="{{ note.lang | default: 'en' | escape }}">{{ note.description | escape }}</p>{% endif %}
+                </article>
+            {% endfor %}
+            {% if topic.wip %}
+                <article class="paper-card">
+                    <div class="paper-citation">
+                        <p class="label">Work in progress</p>
+                        <h4>{{ topic.wip.title | escape }}</h4>
+                    </div>
+                    <p class="paper-caption">{{ topic.wip.caption | escape }}</p>
+                </article>
+            {% endif %}
+        </div>
+    </section>
+{% endfor %}

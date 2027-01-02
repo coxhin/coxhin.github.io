@@ -36,12 +36,23 @@ redirect_from:
         </div>
     </div>
     <div class="bio">
-        <p>I’m a Ph.D. candidate in Computer Science at <a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong&nbsp;Kong, Shenzhen</a>, advised by <a href="https://pinjiahe.github.io/">Prof.&nbsp;Pinjia&nbsp;He</a>. I&nbsp;received my B.Eng. from <a href="https://www.scut.edu.cn/en/">South&nbsp;China University of Technology</a> in&nbsp;2023.</p>
+        <p>I’m a Ph.D. candidate in Computer Science at <a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong&nbsp;Kong, Shenzhen</a>, advised by <a href="https://pinjiahe.github.io/">Prof.&nbsp;Pinjia&nbsp;He</a>. I was a visiting Ph.D. student at <a href="https://www.aalto.fi/en">Aalto&nbsp;University</a>, hosted by <a href="https://haoyetiancoder.github.io/">Prof.&nbsp;Haoye&nbsp;Tian</a>. I&nbsp;received my B.Eng. from <a href="https://www.scut.edu.cn/en/">South&nbsp;China University of Technology</a> in&nbsp;2023.</p>
         <p class="research-intro">I study how formal and informal verification can make code more <a href="#verification">reliable</a> and better <a href="#alignment">aligned with human intent</a>. I also explore how LLMs can help developers <a href="#reliability">diagnose system failures</a> and improve <a href="#sustainability">software&nbsp;sustainability</a>.</p>
         <p>{% include music.html %}</p>
         <p class="availability">Open to collaborations</p>
     </div>
 </section>
+
+{% assign featured_news = site.data.news | where: "featured", true | slice: 0, 3 %}
+{% if featured_news.size > 0 %}
+<section id="news" class="news-preview" aria-labelledby="news-heading">
+    <header>
+        <h2 id="news-heading">News</h2>
+        <a class="more" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a>
+    </header>
+    {% include news.html items=featured_news format="%b %Y" %}
+</section>
+{% endif %}
 
 <section id="research">
     <!-- Preserve existing /#publications bookmarks. -->

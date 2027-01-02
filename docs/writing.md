@@ -31,6 +31,8 @@ paper_url: https://arxiv.org/abs/2512.01396
 
 将新动态加在 `_data/news.yml` 顶部，按月份由新到旧排列。用 `month` 填写月份，如 `"2026-10"`，用 `text` 写正文。用 `[BackportBench][backportbench]` 这样的 Markdown 引用，可以自动链接到 `_data/publications.yml` 中同一 `id` 的论文。News 按年份展示全部动态。
 
+要在首页展示某条动态，给它加上 `featured: true`。首页按文件顺序最多显示三条，没有精选动态时隐藏该栏目。
+
 ## 添加论文
 
 页眉的 Publications 指向 `/publications/`，列出 `_data/publications.yml` 中的全部论文。首页 Research 也从这里读取论文，另外还会展示对应主题的研究随笔和进行中的工作。在对应研究方向下按展示顺序插入一条论文记录即可。

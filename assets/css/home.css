@@ -236,7 +236,7 @@ footer span { margin-right: auto; }
 }
 .dark .availability::before { filter: brightness(1.7); }
 
-/* Research and academic service */
+/* Homepage sections */
 #research {
     padding-bottom: 2.625rem;
     border-block: 1px solid var(--line);
@@ -248,14 +248,23 @@ footer span { margin-right: auto; }
     letter-spacing: -.035em;
 }
 
-#service {
+.news-preview, #service {
     display: grid;
-    /* Align the roles with the paper column above. */
+    /* Align the news dates and service roles with the paper column. */
     grid-template-columns: calc(100% / 3 + 1.6875rem) minmax(0, 1fr);
     align-items: baseline;
-    row-gap: 1.25rem;
-    padding-top: 2.625rem;
 }
+.news-preview {
+    border-top: 1px solid var(--line);
+    padding-block: 1.125rem 1.25rem;
+}
+.news-preview .more {
+    display: inline-block;
+    margin-top: .5rem;
+    padding-block: .375rem;
+}
+.news-preview time { color: var(--accent); white-space: nowrap; }
+#service { row-gap: 1.25rem; padding-top: 2.625rem; }
 #service dl, #service dd { margin: 0; }
 #service dl > div {
     display: grid;
@@ -280,7 +289,7 @@ footer span { margin-right: auto; }
     text-wrap: balance;
 }
 
-/* News archive and Life */
+/* News and Life */
 .page-title {
     padding: clamp(1.75rem, 4vw, 3.25rem) 0 2rem;
     font-size: clamp(3.0625rem, 5vw, 3.8125rem);
@@ -298,16 +307,25 @@ footer span { margin-right: auto; }
 }
 .music { grid-template-columns: 25% 1fr; }
 #news ul { padding: 0; list-style: none; }
-#news li + li { margin-top: 1.375rem; }
-#news li p { text-wrap: pretty; }
+.news-archive li + li { margin-top: 1.375rem; }
+.news-preview li + li { margin-top: .5rem; }
+.news-archive li p { text-wrap: pretty; }
+.news-preview li p { text-wrap: balance; }
 #news li a { text-decoration-color: var(--line); }
 #news li {
     display: grid;
     letter-spacing: -.00625rem;
-    grid-template-columns: 3rem 1fr;
     align-items: baseline;
+}
+.news-archive li {
+    grid-template-columns: 3rem 1fr;
     gap: 1.5rem;
     font: 1.375rem/1.4 var(--serif);
+}
+.news-preview li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    font: clamp(1.125rem, 1.7vw, 1.25rem)/1.35 var(--serif);
 }
 .music h2 { font-size: .8125rem; }
 .music p { font: 1.5rem/1.45 var(--serif); text-wrap: pretty; }
@@ -378,6 +396,9 @@ footer span { margin-right: auto; }
     #mobile-menu-btn:not([hidden])[aria-expanded="false"] + #nav-links { display: none; }
     .masthead:has(#mobile-menu-btn[hidden]) { position: static; }
 }
+@media (max-width: 64rem) {
+    .news-preview { grid-template-columns: minmax(8rem, 1fr) minmax(0, 36.25rem); }
+}
 @media (max-width: 51rem) {
     #about {
         grid-template-columns: min(38%, 10rem) minmax(0, 1fr);
@@ -397,7 +418,12 @@ footer span { margin-right: auto; }
     #service { grid-template-columns: 1fr; padding-top: 1.875rem; }
     .page-title { padding-bottom: 1.5rem; }
     .news-archive section, .music { grid-template-columns: 1fr; padding-block: 1.625rem; }
-    #news li { grid-template-columns: 2.5rem 1fr; gap: .875rem; font-size: 1.1875rem; }
+    .news-archive li { grid-template-columns: 2.5rem 1fr; gap: .875rem; font-size: 1.1875rem; }
+    .news-preview { grid-template-columns: 1fr; gap: .75rem; }
+    .news-preview header { display: flex; justify-content: space-between; align-items: baseline; }
+    .news-preview .more { margin: 0; padding-block: .625rem; }
+    .news-preview li { grid-template-columns: 4.25rem minmax(0, 1fr); gap: .75rem; font-size: clamp(1.0625rem, 4.6vw, 1.125rem); }
+    .news-preview li + li { margin-top: .875rem; }
     .music p { font-size: 1.25rem; }
     .entry { grid-template-columns: 1fr; gap: .45rem; }
     .post { margin: 1.6rem auto; }
@@ -418,6 +444,7 @@ footer span { margin-right: auto; }
     #service dl > div { grid-template-columns: 1fr; gap: .25rem; }
 }
 @media (max-width: 19rem) {
+    .news-preview li { grid-template-columns: 1fr; gap: .25rem; }
     :root { --gutter: 5vw; }
     nav button { width: 44px; }
     nav button svg, #mobile-menu-btn svg { width: 24px; height: 24px; }

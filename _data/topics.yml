@@ -1,10 +1,16 @@
 - id: verification
   name: "Specification & Verification"
   question: "Does the code do what we asked?"
+  art:
+    height: 208
+    alt: "A butterfly measured with compasses casts the shadow of a bat."
 
 - id: alignment
   name: "Human–Agent Alignment"
   question: "Are we on the same page?"
+  art:
+    height: 214
+    alt: "Two hands hold opposite ends of a leaf that doubles as a feather."
   wip:
     title: "Why are coding agents’ replies so hard to read?"
     caption: "Readability of agent responses"
@@ -12,10 +18,16 @@
 - id: reliability
   name: "System Reliability"
   question: "Why did the system fail?"
+  art:
+    height: 188
+    alt: "A school of fish forms an eye around one red fish swimming the other way."
 
 - id: sustainability
   name: "Software Sustainability"
   question: "How does software age?"
+  art:
+    height: 360
+    alt: "A branch grafted onto an old tree blooms above a binding of red cord."
 
 - id: earlier
   name: "Earlier work"

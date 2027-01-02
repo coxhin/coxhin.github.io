@@ -46,4 +46,6 @@ paper_url: https://arxiv.org/abs/2512.01396
 
 `_data/topics.yml` 的记录顺序决定研究方向的展示顺序。每个方向有唯一的 `id`、名称 `name` 和引导问题 `question`。首页简介的四个关键词通过这些 `id` 跳转。修改 `id` 或设置 `archive_only: true` 时，记得同步调整 `index.html` 里的链接。
 
+插图是可选的。将同一幅图按原比例导出为宽 384 和 768 像素的 AVIF 和 WebP，放入 `images/research/`，按 `方向id-宽度.格式` 命名，如 `verification-384.avif`。在该方向的 `art` 下用 `height` 填写 384 像素宽版本的高度，用 `alt` 简述画面。两种宽度的图片应保持相同比例。对应的浅色和深色背景在 `assets/css/research.css` 中设置。
+
 要在首页预告正在进行的研究，在对应方向下添加 `wip`，填写标题 `title` 和简短说明 `caption`。有了公开论文后，删除这段 `wip`，再把论文加入 `_data/publications.yml`。

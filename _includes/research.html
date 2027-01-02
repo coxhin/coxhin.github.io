@@ -6,7 +6,15 @@
     <section id="{{ topic.id | escape }}" class="research-topic topic-{{ topic.id | escape }}" aria-labelledby="{{ topic.id | escape }}-label" tabindex="-1">
         <header class="topic-intro">
             <p class="label" id="{{ topic.id | escape }}-label">{{ topic.name | escape }}</p>
-            <div class="topic-art" aria-hidden="true"></div>
+            {% if topic.art %}
+            {% assign art = '/images/research/' | append: topic.id | relative_url %}
+            <picture class="topic-art">
+                <source type="image/avif" srcset="{{ art }}-384.avif, {{ art }}-768.avif 2x">
+                <img src="{{ art }}-384.webp" srcset="{{ art }}-768.webp 2x"
+                     width="384" height="{{ topic.art.height }}" alt="{{ topic.art.alt | escape }}"
+                     loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            {% endif %}
             <h3>{{ topic.question | escape }}</h3>
         </header>
         <div class="paper-grid">
